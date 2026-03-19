@@ -9,9 +9,9 @@
 :root{
   --bg:#0a0a0a;--s1:#111;--s2:#181818;--s3:#1e1e1e;
   --bdr:#252525;--bdr2:#303030;
-  --acc:#ff4500;--acc2:#ff8c00;--acc3:#ffd000;
+  --acc:#ff4500;--acc2:#ff8c00;
   --txt:#f0ece4;--muted:#686868;--muted2:#444;
-  --grn:#00e676;--red:#ff1744;--blue:#2979ff;--yel:#ffd600;
+  --grn:#00e676;--red:#ff1744;--blue:#2979ff;
   --rad:3px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -19,7 +19,6 @@ body{background:var(--bg);color:var(--txt);font-family:'Barlow',sans-serif;min-h
 ::-webkit-scrollbar{width:5px;height:5px}
 ::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:3px}
 
-/* HEADER */
 header{background:var(--s1);border-bottom:2px solid var(--acc);padding:0 1.5rem;position:sticky;top:0;z-index:300;display:flex;align-items:center;justify-content:space-between;height:58px;gap:1rem}
 .logo{font-family:'Bebas Neue',sans-serif;font-size:1.75rem;letter-spacing:4px;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .logo em{color:var(--acc);font-style:normal}
@@ -29,9 +28,8 @@ header{background:var(--s1);border-bottom:2px solid var(--acc);padding:0 1.5rem;
 @keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,69,0,.4)}50%{opacity:.4;box-shadow:0 0 0 5px transparent}}
 #clock{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;color:var(--acc2);font-weight:700;letter-spacing:1px}
 
-/* VEHICLE */
 .veh-wrap{background:linear-gradient(180deg,#130800,var(--bg));padding:1.5rem;border-bottom:1px solid var(--bdr)}
-.veh-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.5rem);letter-spacing:3px;line-height:1;margin-bottom:1rem}
+.veh-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,5vw,3rem);letter-spacing:3px;line-height:1;margin-bottom:1rem}
 .veh-title em{color:var(--acc);font-style:normal}
 .vtabs{display:flex;gap:.75rem;flex-wrap:wrap}
 .vtab{background:var(--s2);border:2px solid var(--bdr);color:var(--muted);font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:2px;padding:10px 20px;cursor:pointer;border-radius:var(--rad);transition:all .2s;display:flex;flex-direction:column;gap:2px;text-align:left}
@@ -39,138 +37,100 @@ header{background:var(--s1);border-bottom:2px solid var(--acc);padding:0 1.5rem;
 .vtab:hover{border-color:var(--acc);color:var(--txt)}
 .vtab.on{background:var(--acc);border-color:var(--acc);color:#fff}
 
-/* REAL BADGE */
-.real-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);border-radius:3px;padding:3px 10px;font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:1.5px;color:var(--grn);text-transform:uppercase}
-.link-badge{background:rgba(41,121,255,.1);border-color:rgba(41,121,255,.3);color:var(--blue)}
+.stores-section{background:var(--s1);border-bottom:1px solid var(--bdr);padding:.75rem 1.5rem}
+.stores-title{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:.6rem}
+.stores-grid{display:flex;gap:.5rem;flex-wrap:wrap}
+.sp{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:1px;padding:3px 9px;border-radius:2px;text-transform:uppercase}
+.b-ml{background:rgba(255,224,0,.1);color:#ffe000;border:1px solid rgba(255,224,0,.25)}
+.b-olx{background:rgba(0,186,124,.1);color:#00ba7c;border:1px solid rgba(0,186,124,.25)}
+.b-shp{background:rgba(238,77,77,.1);color:#ee4d4d;border:1px solid rgba(238,77,77,.25)}
+.b-ali{background:rgba(255,102,0,.1);color:#ff6600;border:1px solid rgba(255,102,0,.25)}
+.b-dom{background:rgba(156,39,176,.1);color:#ce93d8;border:1px solid rgba(156,39,176,.25)}
+.b-atl{background:rgba(255,150,0,.1);color:#ffb74d;border:1px solid rgba(255,150,0,.25)}
+.b-pecas{background:rgba(100,200,100,.1);color:#81c784;border:1px solid rgba(100,200,100,.25)}
+.b-yok{background:rgba(0,188,212,.1);color:#4dd0e1;border:1px solid rgba(0,188,212,.25)}
+.b-mc{background:rgba(41,121,255,.1);color:#4fc3f7;border:1px solid rgba(41,121,255,.25)}
 
-/* STORES SECTION */
-.stores-section{background:var(--s1);border-bottom:1px solid var(--bdr);padding:1rem 1.5rem}
-.stores-title{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:.75rem}
-.stores-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.5rem}
-.store-card{background:var(--s2);border:1px solid var(--bdr);border-radius:var(--rad);padding:8px 12px;display:flex;flex-direction:column;gap:4px}
-.store-name{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.5px}
-.store-status{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:1px;text-transform:uppercase}
-.store-status.real{color:var(--grn)}
-.store-status.link{color:var(--blue)}
-.store-btn{margin-top:4px;background:transparent;border:1px solid var(--bdr2);color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:1px;padding:4px 8px;cursor:pointer;border-radius:2px;transition:all .15s;text-align:center;text-decoration:none;display:block}
-.store-btn:hover{border-color:var(--acc);color:var(--acc)}
-.store-btn.ml-btn{border-color:rgba(255,224,0,.3);color:#ffe000}
-.store-btn.ml-btn:hover{background:rgba(255,224,0,.08)}
-
-/* CATS */
 .cats-wrap{background:var(--s1);border-bottom:1px solid var(--bdr);padding:.5rem 1.5rem;display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none}
 .cats-wrap::-webkit-scrollbar{display:none}
 .cbt{background:var(--s2);border:1px solid var(--bdr);color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.8rem;letter-spacing:1px;padding:5px 13px;cursor:pointer;white-space:nowrap;border-radius:2px;transition:all .15s;text-transform:uppercase}
 .cbt:hover{color:var(--txt);border-color:var(--acc)}
 .cbt.on{background:rgba(255,69,0,.15);border-color:var(--acc);color:var(--acc)}
 
-/* SEARCH */
 .srch-wrap{padding:1rem 1.5rem;background:var(--s1);border-bottom:1px solid var(--bdr);display:flex;gap:.75rem;align-items:center}
 .srch-in{flex:1;background:var(--s2);border:1.5px solid var(--bdr2);color:var(--txt);font-family:'Barlow',sans-serif;font-size:.95rem;padding:12px 16px;border-radius:var(--rad);outline:none;transition:border-color .2s}
 .srch-in:focus{border-color:var(--acc)}
 .srch-in::placeholder{color:var(--muted2)}
 .srch-btn{background:var(--acc);border:none;color:#fff;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;padding:12px 26px;cursor:pointer;border-radius:var(--rad);transition:all .2s;white-space:nowrap}
-.srch-btn:hover:not(:disabled){background:#e03d00;transform:translateY(-1px)}
+.srch-btn:hover:not(:disabled){background:#e03d00}
 .srch-btn:disabled{background:var(--bdr2);cursor:not-allowed}
 
-/* MAIN */
 .main{max-width:1400px;margin:0 auto;padding:1.5rem}
 
-/* NOTICE */
-.notice{background:var(--s2);border:1px solid var(--bdr);border-left:3px solid var(--blue);padding:12px 16px;margin-bottom:1.5rem;border-radius:var(--rad);font-family:'Barlow Condensed',sans-serif;font-size:.85rem;letter-spacing:.5px;line-height:1.6;color:var(--txt)}
-.notice strong{color:var(--grn)}
-.notice em{color:var(--blue);font-style:normal}
-
-/* STATS */
 .stats{display:flex;gap:.75rem;margin-bottom:1.5rem;flex-wrap:wrap}
 .sc{flex:1;min-width:120px;background:var(--s2);border:1px solid var(--bdr);border-left:3px solid var(--acc);padding:10px 14px;border-radius:var(--rad)}
 .sc .l{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:3px}
 .sc .v{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;line-height:1}
 .g{color:var(--grn)}.o{color:var(--acc2)}.b{color:var(--blue)}
 
-/* AI BOX */
-.ai-box{background:var(--s2);border:1px solid var(--bdr);border-left:3px solid var(--acc);padding:14px 18px;margin-bottom:1.5rem;border-radius:var(--rad)}
-.ai-hdr{font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:2px;color:var(--acc);margin-bottom:8px;display:flex;align-items:center;gap:8px}
-#aiText{font-size:.88rem;line-height:1.7;color:var(--txt)}
+.ext-panel{background:var(--s2);border:1px solid var(--bdr);border-radius:var(--rad);padding:14px 16px;margin-bottom:1.5rem}
+.ext-title{font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:2px;color:var(--blue);margin-bottom:10px}
+.ext-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:.5rem}
+.ext-btn{display:block;background:var(--s3);border:1px solid var(--bdr);border-radius:2px;padding:9px 10px;text-decoration:none;color:var(--txt);font-family:'Barlow Condensed',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.5px;transition:all .15s;text-align:center}
+.ext-btn:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-1px)}
+.ext-btn small{display:block;font-size:.6rem;letter-spacing:1px;color:var(--muted);margin-top:2px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* FILTER */
 .flt{display:flex;gap:.75rem;margin-bottom:1.25rem;align-items:center;flex-wrap:wrap}
 .flt-lbl{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
 .flt-sel{background:var(--s2);border:1px solid var(--bdr);color:var(--txt);font-family:'Barlow Condensed',sans-serif;font-size:.8rem;padding:6px 10px;border-radius:var(--rad);cursor:pointer;outline:none}
 .flt-ct{margin-left:auto;font-family:'Barlow Condensed',sans-serif;font-size:.8rem;color:var(--muted);letter-spacing:1px}
 
-/* GRID */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:1.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
 
-/* CARD */
 .card{background:var(--s2);border:1px solid var(--bdr);border-radius:var(--rad);overflow:hidden;transition:all .22s;position:relative;animation:fu .35s ease forwards;opacity:0}
 @keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-.card:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 8px 32px rgba(255,69,0,.12)}
-.c-real{position:absolute;top:10px;left:0;background:var(--grn);color:#000;font-family:'Bebas Neue',sans-serif;font-size:.85rem;letter-spacing:1.5px;padding:3px 10px;clip-path:polygon(0 0,100% 0,93% 100%,0 100%)}
-.c-disc{position:absolute;top:10px;left:0;background:var(--acc);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:.85rem;letter-spacing:1.5px;padding:3px 10px;clip-path:polygon(0 0,100% 0,93% 100%,0 100%)}
-.c-img{width:100%;height:165px;background:var(--s3);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--bdr);overflow:hidden;position:relative}
+.card:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 8px 30px rgba(255,69,0,.12)}
+.c-real{position:absolute;top:10px;left:0;background:var(--grn);color:#000;font-family:'Bebas Neue',sans-serif;font-size:.82rem;letter-spacing:1.5px;padding:3px 10px;clip-path:polygon(0 0,100% 0,93% 100%,0 100%);z-index:2}
+.c-disc{position:absolute;top:10px;left:0;background:var(--acc);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:.82rem;letter-spacing:1.5px;padding:3px 10px;clip-path:polygon(0 0,100% 0,93% 100%,0 100%);z-index:2}
+.c-img{width:100%;height:160px;background:var(--s3);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--bdr);overflow:hidden}
 .c-img img{width:100%;height:100%;object-fit:contain;padding:8px}
-.c-img .no-img{font-size:3rem}
+.c-noimg{font-size:2.8rem}
 .c-body{padding:13px}
 .c-store-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .c-stobadge{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:1px;padding:2px 7px;border-radius:2px;text-transform:uppercase}
-.c-realtag{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:1px;color:var(--grn);display:flex;align-items:center;gap:3px}
+.c-realtag{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:1px;color:var(--grn)}
 .c-name{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;line-height:1.3;margin-bottom:4px}
 .c-compat{font-size:.72rem;color:var(--muted);margin-bottom:10px;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 .ctag{background:rgba(255,140,0,.1);border:1px solid rgba(255,140,0,.25);color:var(--acc2);border-radius:2px;padding:1px 5px;font-size:.65rem;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px}
-.c-price{display:flex;align-items:flex-end;gap:8px;margin-bottom:8px}
+.c-price{display:flex;align-items:flex-end;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .c-cur{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--grn);line-height:1}
 .c-ori{font-size:.8rem;color:var(--muted);text-decoration:line-through;padding-bottom:3px}
 .c-pct{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--acc);padding-bottom:2px}
-.c-meta{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;color:var(--muted);margin-bottom:10px;font-family:'Barlow Condensed',sans-serif}
-.c-frete{font-size:.68rem;color:var(--grn);font-family:'Barlow Condensed',sans-serif;margin-bottom:10px}
+.c-cond{display:inline-block;padding:1px 7px;border-radius:2px;font-weight:700;font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:.5px}
+.c-cond.novo{background:rgba(0,230,118,.12);color:var(--grn);border:1px solid rgba(0,230,118,.2)}
+.c-cond.usado{background:rgba(255,140,0,.12);color:var(--acc2);border:1px solid rgba(255,140,0,.2)}
+.c-meta{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;color:var(--muted);margin-bottom:8px;font-family:'Barlow Condensed',sans-serif}
+.c-frete{font-size:.68rem;color:var(--grn);font-family:'Barlow Condensed',sans-serif;margin-bottom:9px}
 .c-acts{display:flex;gap:6px}
-.btn-ver{flex:1;background:var(--acc);border:none;color:#fff;font-family:'Bebas Neue',sans-serif;font-size:.92rem;letter-spacing:2px;padding:9px;cursor:pointer;border-radius:2px;transition:background .15s;text-decoration:none;display:block;text-align:center}
+.btn-ver{flex:1;background:var(--acc);border:none;color:#fff;font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:2px;padding:9px;cursor:pointer;border-radius:2px;transition:background .15s;text-decoration:none;display:block;text-align:center}
 .btn-ver:hover{background:#e03d00}
 .btn-fav{background:var(--s1);border:1px solid var(--bdr);color:var(--muted);padding:9px 12px;cursor:pointer;border-radius:2px;font-size:.9rem;transition:all .15s}
 .btn-fav:hover,.btn-fav.on{border-color:var(--acc);color:var(--acc)}
 
-/* BADGES per store */
-.b-ml{background:rgba(255,224,0,.1);color:#ffe000;border:1px solid rgba(255,224,0,.2)}
-.b-olx{background:rgba(0,186,124,.1);color:#00ba7c;border:1px solid rgba(0,186,124,.2)}
-.b-shp{background:rgba(238,77,77,.1);color:#ee4d4d;border:1px solid rgba(238,77,77,.2)}
-.b-ali{background:rgba(255,102,0,.1);color:#ff6600;border:1px solid rgba(255,102,0,.2)}
-.b-mc{background:rgba(41,121,255,.1);color:#4fc3f7;border:1px solid rgba(41,121,255,.2)}
-.b-dom{background:rgba(156,39,176,.1);color:#ce93d8;border:1px solid rgba(156,39,176,.2)}
-.b-atl{background:rgba(255,150,0,.1);color:#ffb74d;border:1px solid rgba(255,150,0,.2)}
-.b-tri{background:rgba(200,80,80,.1);color:#ef9a9a;border:1px solid rgba(200,80,80,.2)}
-.b-yok{background:rgba(0,188,212,.1);color:#4dd0e1;border:1px solid rgba(0,188,212,.2)}
-.b-pecas{background:rgba(100,200,100,.1);color:#81c784;border:1px solid rgba(100,200,100,.2)}
-
-/* SEARCH LINKS PANEL */
-.ext-panel{background:var(--s2);border:1px solid var(--bdr);border-radius:var(--rad);padding:16px;margin-bottom:1.5rem}
-.ext-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;color:var(--blue);margin-bottom:12px}
-.ext-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.5rem}
-.ext-btn{display:block;background:var(--s3);border:1px solid var(--bdr);border-radius:2px;padding:9px 12px;text-decoration:none;color:var(--txt);font-family:'Barlow Condensed',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.5px;transition:all .15s;text-align:center}
-.ext-btn:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-1px)}
-.ext-btn small{display:block;font-size:.62rem;letter-spacing:1px;color:var(--muted);margin-top:2px;font-weight:400}
-
-/* LOADING */
 .loading{display:none;text-align:center;padding:4rem 1.5rem}
 .loading.show{display:block}
 .spinner{width:48px;height:48px;border:3px solid var(--bdr2);border-top-color:var(--acc);border-radius:50%;animation:spin .75s linear infinite;margin:0 auto 1.5rem}
 @keyframes spin{to{transform:rotate(360deg)}}
-.l-ttl{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:3px;color:var(--muted);margin-bottom:.5rem}
-.l-sub{font-size:.8rem;color:var(--muted2);font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;margin-bottom:1.5rem}
-.scan-grid{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
-.scan-s{background:var(--s2);border:1px solid var(--bdr);padding:3px 10px;font-size:.7rem;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;border-radius:2px;color:var(--muted);transition:all .3s}
-.scan-s.act{border-color:var(--grn);color:var(--grn);background:rgba(0,230,118,.06)}
+.l-ttl{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:3px;color:var(--muted);margin-bottom:.4rem}
+.l-sub{font-size:.8rem;color:var(--muted2);font-family:'Barlow Condensed',sans-serif;letter-spacing:1px}
 
-/* EMPTY */
 .empty{display:none;text-align:center;padding:5rem 1.5rem;color:var(--muted)}
 .empty.show{display:block}
 .empty h3{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;margin:1rem 0 .5rem;color:var(--txt)}
 .empty p{font-size:.88rem;line-height:1.7;max-width:420px;margin:0 auto}
 
-/* ERROR */
-.errbox{background:rgba(255,23,68,.07);border:1px solid rgba(255,23,68,.3);border-radius:var(--rad);padding:14px 18px;margin-bottom:1.5rem;font-family:'Barlow Condensed',sans-serif;font-size:.88rem;color:var(--red)}
+.errbox{background:rgba(255,23,68,.07);border:1px solid rgba(255,23,68,.3);border-radius:var(--rad);padding:12px 16px;margin-bottom:1.5rem;font-family:'Barlow Condensed',sans-serif;font-size:.88rem;color:var(--red);display:none}
 
-/* AR TOAST */
 .ar-toast{position:fixed;bottom:18px;right:18px;background:var(--s2);border:1px solid var(--bdr);border-radius:4px;padding:9px 14px;font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:1px;color:var(--muted);display:flex;align-items:center;gap:9px;z-index:100;box-shadow:0 4px 18px rgba(0,0,0,.5)}
 .ar-ring{width:28px;height:28px;flex-shrink:0}
 .ar-ring svg{transform:rotate(-90deg)}
@@ -178,11 +138,8 @@ header{background:var(--s1);border-bottom:2px solid var(--acc);padding:0 1.5rem;
 .ar-info strong{display:block;font-size:.68rem;letter-spacing:2px;color:var(--acc);font-weight:700}
 
 @media(max-width:640px){
-  .main{padding:1rem}
-  .srch-wrap{flex-direction:column}
-  .srch-btn{width:100%}
-  .stores-grid{grid-template-columns:repeat(2,1fr)}
-  #clock{display:none}
+  .main{padding:1rem}.srch-wrap{flex-direction:column}.srch-btn{width:100%}
+  #clock{display:none}.ext-grid{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
@@ -191,114 +148,58 @@ header{background:var(--s1);border-bottom:2px solid var(--acc);padding:0 1.5rem;
 <header>
   <div class="logo">⚙️ AUTO<em>PEÇAS</em> PRO</div>
   <div class="hright">
-    <span id="clock">--:--:--</span>
+    <span id="clock"></span>
     <div class="livepill"><div class="dot"></div>DADOS REAIS</div>
   </div>
 </header>
 
-<!-- VEHICLE -->
 <div class="veh-wrap">
   <div class="veh-title">PROMOÇÕES REAIS DE <em>PEÇAS</em><br>PARA SEU CLÁSSICO</div>
   <div class="vtabs">
-    <button class="vtab on" onclick="selVeh(this,'Santana 94','VW Santana','1994','AP 1.8 2.0')">VW SANTANA<small>1994 · Motor AP 1.8/2.0</small></button>
-    <button class="vtab" onclick="selVeh(this,'Opala 90','Chevrolet Opala','1990','2.5 4.1')">CHEVROLET OPALA<small>1990 · Motor 2.5 / 4.1</small></button>
-    <button class="vtab" onclick="selVeh(this,'Quantum 90','VW Quantum','1990','AP 1.6 1.8')">VW QUANTUM<small>1990 · Motor AP 1.6/1.8</small></button>
+    <button class="vtab on" onclick="selVeh(this,'Santana 94','VW Santana','1994','Santana')">VW SANTANA<small>1994 · Motor AP 1.8/2.0</small></button>
+    <button class="vtab" onclick="selVeh(this,'Opala 90','Chevrolet Opala','1990','Opala')">CHEVROLET OPALA<small>1990 · Motor 2.5 / 4.1</small></button>
+    <button class="vtab" onclick="selVeh(this,'Quantum 90','VW Quantum','1990','Quantum')">VW QUANTUM<small>1990 · Motor AP 1.6/1.8</small></button>
   </div>
 </div>
 
-<!-- STORES -->
 <div class="stores-section">
-  <div class="stores-title">📡 Lojas monitoradas — como cada uma funciona:</div>
+  <div class="stores-title">📡 lojas monitoradas</div>
   <div class="stores-grid">
-    <div class="store-card">
-      <div class="store-name" style="color:#ffe000">Mercado Livre</div>
-      <div class="store-status real">✅ API Real</div>
-      <small style="font-size:.65rem;color:var(--muted)">Preços e links 100% reais</small>
-    </div>
-    <div class="store-card">
-      <div class="store-name" style="color:#00ba7c">OLX</div>
-      <div class="store-status link">🔗 Busca Direta</div>
-      <small style="font-size:.65rem;color:var(--muted)">Clique abre busca real</small>
-    </div>
-    <div class="store-card">
-      <div class="store-name" style="color:#ee4d4d">Shopee</div>
-      <div class="store-status link">🔗 Busca Direta</div>
-      <small style="font-size:.65rem;color:var(--muted)">Clique abre busca real</small>
-    </div>
-    <div class="store-card">
-      <div class="store-name" style="color:#ff6600">AliExpress</div>
-      <div class="store-status link">🔗 Busca Direta</div>
-      <small style="font-size:.65rem;color:var(--muted)">Clique abre busca real</small>
-    </div>
-    <div class="store-card">
-      <div class="store-name" style="color:#ce93d8">Domínio Peças</div>
-      <div class="store-status link">🔗 Busca Direta</div>
-      <small style="font-size:.65rem;color:var(--muted)">dominioautopecas.com.br</small>
-    </div>
-    <div class="store-card">
-      <div class="store-name" style="color:#ffb74d">Atlanta/Atalanta</div>
-      <div class="store-status link">🔗 Busca Direta</div>
-      <small style="font-size:.65rem;color:var(--muted)">atlantapecas.com.br</small>
-    </div>
-    <div class="store-card">
-      <div class="store-name" style="color:#81c784">PeçaShop</div>
-      <div class="store-status link">🔗 Busca Direta</div>
-      <small style="font-size:.65rem;color:var(--muted)">pecashop.com.br</small>
-    </div>
-    <div class="store-card">
-      <div class="store-name" style="color:#4dd0e1">Peça Aí</div>
-      <div class="store-status link">🔗 Busca Direta</div>
-      <small style="font-size:.65rem;color:var(--muted)">peca.ai</small>
-    </div>
-    <div class="store-card">
-      <div class="store-name" style="color:#4fc3f7">MercadoCar</div>
-      <div class="store-status link">🔗 Busca Direta</div>
-      <small style="font-size:.65rem;color:var(--muted)">mercadocar.com.br</small>
-    </div>
+    <span class="sp b-ml">✅ Mercado Livre (API Real)</span>
+    <span class="sp b-olx">🔗 OLX</span>
+    <span class="sp b-shp">🔗 Shopee</span>
+    <span class="sp b-ali">🔗 AliExpress</span>
+    <span class="sp b-dom">🔗 Domínio Peças</span>
+    <span class="sp b-atl">🔗 Atlanta Peças</span>
+    <span class="sp b-pecas">🔗 PeçaShop</span>
+    <span class="sp b-yok">🔗 Peça Aí</span>
+    <span class="sp b-mc">🔗 MercadoCar</span>
   </div>
 </div>
 
-<!-- CATEGORIES -->
 <div class="cats-wrap" id="cats"></div>
 
-<!-- SEARCH -->
 <div class="srch-wrap">
   <input class="srch-in" id="srchIn" type="text" placeholder="Ex: carburador, correia dentada, pastilha freio, radiador...">
   <button class="srch-btn" id="srchBtn" onclick="buscar()">🔍 BUSCAR AGORA</button>
 </div>
 
 <div class="main">
+  <div class="errbox" id="errbox"></div>
 
-  <!-- INFO NOTICE -->
-  <div class="notice" id="notice">
-    ℹ️ <strong>Como funciona:</strong> Os produtos do <strong>Mercado Livre aparecem com dados 100% reais</strong> (preços, fotos e links diretos). Para as demais lojas, clique em <em>"Buscar nessa loja →"</em> e você será levado diretamente para os resultados de busca delas. A IA analisa os resultados reais do ML.
-  </div>
-
-  <!-- ERROR -->
-  <div class="errbox" id="errbox" style="display:none"></div>
-
-  <!-- STATS -->
   <div class="stats" id="stats" style="display:none">
     <div class="sc"><div class="l">Resultados ML</div><div class="v g" id="sTotal">0</div></div>
-    <div class="sc"><div class="l">Menor Preço</div><div class="v g" id="sMin">R$0</div></div>
-    <div class="sc"><div class="l">Maior Preço</div><div class="v o" id="sMax">R$0</div></div>
-    <div class="sc"><div class="l">Preço Médio</div><div class="v b" id="sMed">R$0</div></div>
-    <div class="sc"><div class="l">Atualizado</div><div class="v" style="font-size:1.1rem;color:var(--muted)" id="sTime">--:--</div></div>
+    <div class="sc"><div class="l">Menor Preço</div><div class="v g" id="sMin">—</div></div>
+    <div class="sc"><div class="l">Maior Preço</div><div class="v o" id="sMax">—</div></div>
+    <div class="sc"><div class="l">Preço Médio</div><div class="v b" id="sMed">—</div></div>
+    <div class="sc"><div class="l">Atualizado</div><div class="v" id="sTime" style="font-size:1.1rem;color:var(--muted)">—</div></div>
   </div>
 
-  <!-- AI ANALYSIS -->
-  <div class="ai-box" id="aiBox" style="display:none">
-    <div class="ai-hdr">🤖 ANÁLISE IA — RESULTADOS REAIS DO MERCADO LIVRE</div>
-    <div id="aiText">Analisando...</div>
-  </div>
-
-  <!-- EXTERNAL LINKS PANEL -->
   <div class="ext-panel" id="extPanel" style="display:none">
-    <div class="ext-title">🔗 BUSCAR NAS OUTRAS LOJAS (abre em nova aba)</div>
+    <div class="ext-title">🔗 BUSCAR NAS OUTRAS LOJAS — clique para abrir já filtrado</div>
     <div class="ext-grid" id="extGrid"></div>
   </div>
 
-  <!-- FILTER -->
   <div class="flt" id="flt" style="display:none">
     <span class="flt-lbl">Ordenar:</span>
     <select class="flt-sel" id="sortSel" onchange="sortRes()">
@@ -306,7 +207,7 @@ header{background:var(--s1);border-bottom:2px solid var(--acc);padding:0 1.5rem;
       <option value="preco_desc">Maior Preço</option>
       <option value="relevancia">Relevância</option>
     </select>
-    <span class="flt-lbl" style="margin-left:.75rem">Tipo:</span>
+    <span class="flt-lbl" style="margin-left:.75rem">Condição:</span>
     <select class="flt-sel" id="condSel" onchange="filterRes()">
       <option value="todos">Todos</option>
       <option value="new">Novo</option>
@@ -315,30 +216,23 @@ header{background:var(--s1);border-bottom:2px solid var(--acc);padding:0 1.5rem;
     <span class="flt-ct" id="fltCt"></span>
   </div>
 
-  <!-- LOADING -->
   <div class="loading" id="loading">
     <div class="spinner"></div>
     <div class="l-ttl">BUSCANDO NO MERCADO LIVRE</div>
-    <div class="l-sub">Consultando API real — aguarde...</div>
-    <div class="scan-grid" id="scanGrid">
-      <span class="scan-s" id="sc-api">📡 API Mercado Livre</span>
-      <span class="scan-s" id="sc-ai">🤖 Análise IA</span>
-      <span class="scan-s" id="sc-links">🔗 Gerando Links</span>
-    </div>
+    <div class="l-sub">Conectando à API oficial — aguarde...</div>
   </div>
 
-  <!-- EMPTY -->
   <div class="empty show" id="empty">
     <div style="font-size:3.5rem">🔧</div>
     <h3>PRONTO PARA BUSCAR</h3>
-    <p>Escolha o veículo, selecione uma categoria ou digite a peça desejada e clique em <strong style="color:var(--acc)">Buscar Agora</strong>.<br><br>Os resultados do Mercado Livre serão <strong style="color:var(--grn)">100% reais</strong> com preços e links diretos para compra.</p>
+    <p>Escolha o veículo, selecione uma categoria ou digite a peça desejada.<br><br>
+    Os resultados do <strong style="color:#ffe000">Mercado Livre</strong> são <strong style="color:var(--grn)">100% reais</strong> com preços, fotos e links diretos.<br>
+    Para as demais lojas, clique no botão e ela abre já com sua busca preenchida.</p>
   </div>
 
-  <!-- RESULTS -->
   <div class="grid" id="grid"></div>
 </div>
 
-<!-- AR TOAST -->
 <div class="ar-toast" id="arToast" style="display:none">
   <div class="ar-ring">
     <svg viewBox="0 0 28 28" width="28" height="28">
@@ -347,159 +241,151 @@ header{background:var(--s1);border-bottom:2px solid var(--acc);padding:0 1.5rem;
   </div>
   <div class="ar-info">
     <strong>AUTO-REFRESH</strong>
-    <span id="arTxt">30s</span>
+    <span id="arTxt">60s</span>
   </div>
 </div>
 
 <script>
-// ─── CONFIG ────────────────────────────────────────────────────────────
-const ML_API = 'https://api.mercadolibre.com/sites/MLB/search';
-const ML_CAT_AUTO = 'MLB1743'; // Carros, Motos e Outros
+// ── CORS PROXIES (tenta em ordem até funcionar) ──────────────────────
+const PROXIES = [
+  url => `https://corsproxy.io/?${encodeURIComponent(url)}`,
+  url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+  url => `https://proxy.cors.sh/${url}`,
+];
+
+async function fetchWithProxy(url) {
+  let lastErr;
+  for (const proxy of PROXIES) {
+    try {
+      const res = await fetch(proxy(url), { headers: { 'x-requested-with': 'XMLHttpRequest' } });
+      if (res.ok) return res.json();
+      lastErr = new Error(`HTTP ${res.status}`);
+    } catch(e) { lastErr = e; }
+  }
+  // último recurso: tenta direto (funciona em alguns navegadores)
+  try {
+    const res = await fetch(url);
+    if (res.ok) return res.json();
+  } catch(e) {}
+  throw lastErr || new Error('Sem conexão com Mercado Livre');
+}
+
+// ── CONFIG ──────────────────────────────────────────────────────────
+const ML_SEARCH = 'https://api.mercadolibre.com/sites/MLB/search';
 
 const VEICULOS = {
-  'Santana 94':  {model:'VW Santana',year:'1994',motor:'AP 1.8 2.0',q:'Santana'},
-  'Opala 90':    {model:'Chevrolet Opala',year:'1990',motor:'2.5 4.1',q:'Opala'},
-  'Quantum 90':  {model:'VW Quantum',year:'1990',motor:'AP 1.6 1.8',q:'Quantum'},
+  'Santana 94': {model:'VW Santana', year:'1994', q:'Santana'},
+  'Opala 90':   {model:'Chevrolet Opala', year:'1990', q:'Opala'},
+  'Quantum 90': {model:'VW Quantum', year:'1990', q:'Quantum'},
 };
 
 const CATS = [
-  {id:'todos',lb:'🔍 Todas'},
-  {id:'motor',lb:'⚙️ Motor'},
-  {id:'freio',lb:'🛑 Freios'},
-  {id:'suspensao',lb:'🔩 Suspensão'},
-  {id:'eletrica',lb:'⚡ Elétrica'},
+  {id:'todos',     lb:'🔍 Todas'},
+  {id:'motor',     lb:'⚙️ Motor'},
+  {id:'freio',     lb:'🛑 Freios'},
+  {id:'suspensao', lb:'🔩 Suspensão'},
+  {id:'eletrica',  lb:'⚡ Elétrica'},
   {id:'carburador',lb:'🔧 Carburador'},
-  {id:'correia',lb:'⛓️ Correia'},
-  {id:'embreagem',lb:'🔄 Embreagem'},
-  {id:'radiador',lb:'🌡️ Radiador'},
-  {id:'filtro',lb:'🔵 Filtro'},
+  {id:'correia',   lb:'⛓️ Correia'},
+  {id:'embreagem', lb:'🔄 Embreagem'},
+  {id:'radiador',  lb:'🌡️ Radiador'},
+  {id:'filtro',    lb:'🔵 Filtro'},
   {id:'escapamento',lb:'💨 Escapamento'},
-  {id:'ignicao vela',lb:'🔥 Ignição'},
+  {id:'vela ignicao',lb:'🔥 Ignição'},
   {id:'amortecedor',lb:'🔩 Amortecedor'},
-  {id:'bomba',lb:'💧 Bomba'},
+  {id:'bomba',     lb:'💧 Bomba'},
 ];
 
-// Store definitions with real search URL patterns
-const STORES = [
-  {name:'OLX',cls:'b-olx',url:q=>`https://www.olx.com.br/brasil/q-${encodeURIComponent(q)}`},
-  {name:'Shopee',cls:'b-shp',url:q=>`https://shopee.com.br/search?keyword=${encodeURIComponent(q)}`},
-  {name:'AliExpress',cls:'b-ali',url:q=>`https://pt.aliexpress.com/wholesale?SearchText=${encodeURIComponent(q)}`},
-  {name:'Domínio AutoPeças',cls:'b-dom',url:q=>`https://www.dominioautopecas.com.br/catalogsearch/result/?q=${encodeURIComponent(q)}`},
-  {name:'Atlanta Peças',cls:'b-atl',url:q=>`https://atlantapecas.com.br/loja-virtual/?s=${encodeURIComponent(q)}`},
-  {name:'PeçaShop',cls:'b-pecas',url:q=>`https://www.pecashop.com.br/busca?q=${encodeURIComponent(q)}`},
-  {name:'Peça Aí',cls:'b-yok',url:q=>`https://peca.ai/busca?query=${encodeURIComponent(q)}`},
-  {name:'MercadoCar',cls:'b-mc',url:q=>`https://www.mercadocar.com.br/busca?q=${encodeURIComponent(q)}`},
+const EXT_STORES = [
+  {name:'OLX',           cls:'b-olx', url:q=>`https://www.olx.com.br/brasil/q-${encodeURIComponent(q)}`},
+  {name:'Shopee',        cls:'b-shp', url:q=>`https://shopee.com.br/search?keyword=${encodeURIComponent(q)}`},
+  {name:'AliExpress',    cls:'b-ali', url:q=>`https://pt.aliexpress.com/wholesale?SearchText=${encodeURIComponent(q)}`},
+  {name:'Domínio Peças', cls:'b-dom', url:q=>`https://www.dominioautopecas.com.br/catalogsearch/result/?q=${encodeURIComponent(q)}`},
+  {name:'Atlanta Peças', cls:'b-atl', url:q=>`https://atlantapecas.com.br/loja-virtual/?s=${encodeURIComponent(q)}`},
+  {name:'PeçaShop',      cls:'b-pecas',url:q=>`https://www.pecashop.com.br/busca?q=${encodeURIComponent(q)}`},
+  {name:'Peça Aí',       cls:'b-yok', url:q=>`https://peca.ai/busca?query=${encodeURIComponent(q)}`},
+  {name:'MercadoCar',    cls:'b-mc',  url:q=>`https://www.mercadocar.com.br/busca?q=${encodeURIComponent(q)}`},
 ];
 
-// ─── STATE ──────────────────────────────────────────────────────────────
-let vehKey = 'Santana 94';
-let vehData = VEICULOS['Santana 94'];
-let catId   = 'todos';
-let catQuery = '';
+// ── STATE ────────────────────────────────────────────────────────────
+let vehKey   = 'Santana 94';
+let catId    = 'todos';
+let catLabel = '';
 let allItems = [];
-let rawItems = [];
-let favs = new Set();
-let arInt = null;
-let arSec = 60;
+let favs     = new Set();
+let arInt    = null;
+let arSec    = 60;
 let scanning = false;
-let lastQuery = '';
 
-// ─── INIT ───────────────────────────────────────────────────────────────
-(function init(){
-  // Build cats
-  document.getElementById('cats').innerHTML = CATS.map(c=>
-    `<button class="cbt ${c.id==='todos'?'on':''}" onclick="doSelCat(this,'${c.id}','${c.lb.replace(/[^\w\s]/gu,'').trim()}')">${c.lb}</button>`
-  ).join('');
-  // Clock
-  setInterval(()=>{document.getElementById('clock').textContent=new Date().toLocaleTimeString('pt-BR');},1000);
-})();
+// ── INIT ─────────────────────────────────────────────────────────────
+document.getElementById('cats').innerHTML = CATS.map(c =>
+  `<button class="cbt ${c.id==='todos'?'on':''}" onclick="doSelCat(this,'${c.id}','${c.lb.replace(/[^\w\sáéíóúâêôãõ]/gu,'').trim()}')">${c.lb}</button>`
+).join('');
 
-function selVeh(btn, key, model, year, motor){
-  document.querySelectorAll('.vtab').forEach(b=>b.classList.remove('on'));
+setInterval(() => {
+  document.getElementById('clock').textContent = new Date().toLocaleTimeString('pt-BR');
+}, 1000);
+
+// ── ACTIONS ──────────────────────────────────────────────────────────
+function selVeh(btn, key) {
+  document.querySelectorAll('.vtab').forEach(b => b.classList.remove('on'));
   btn.classList.add('on');
-  vehKey  = key;
-  vehData = VEICULOS[key];
-  if(lastQuery) buscar();
+  vehKey = key;
+  if(allItems.length) buscar();
 }
 
-function doSelCat(btn, id, lb){
-  document.querySelectorAll('.cbt').forEach(b=>b.classList.remove('on'));
+function doSelCat(btn, id, lb) {
+  document.querySelectorAll('.cbt').forEach(b => b.classList.remove('on'));
   btn.classList.add('on');
   catId    = id;
-  catQuery = id === 'todos' ? '' : lb;
+  catLabel = id === 'todos' ? '' : lb;
 }
 
-// ─── MAIN SEARCH ────────────────────────────────────────────────────────
-async function buscar(){
+async function buscar() {
   if(scanning) return;
   scanning = true;
 
   const typed = document.getElementById('srchIn').value.trim();
-  // Build ML query: vehicle + category/typed
-  const termParts = [vehData.q];
-  if(typed)       termParts.push(typed);
-  else if(catQuery && catId !== 'todos') termParts.push(catQuery);
+  const veh   = VEICULOS[vehKey];
 
-  const mlQuery = termParts.join(' ');
-  lastQuery = mlQuery;
-
-  // Build external links query
-  const extQuery = [vehData.model, vehData.year, typed || catQuery].filter(Boolean).join(' ');
+  const termParts = [veh.q];
+  if(typed)            termParts.push(typed);
+  else if(catLabel)    termParts.push(catLabel);
+  const mlQuery  = termParts.join(' ');
+  const extQuery = [veh.model, veh.year, typed || catLabel].filter(Boolean).join(' ');
 
   setLoading(true);
   setEmpty(false);
   hideErr();
   clearResults();
-  document.getElementById('notice').style.display = 'none';
-
-  // Step 1: animate scan
-  setTimeout(()=>document.getElementById('sc-api').classList.add('act'),200);
 
   try {
-    // ── REAL ML API CALL ──────────────────────────────────────────────
-    const mlUrl = `${ML_API}?q=${encodeURIComponent(mlQuery)}&category=${ML_CAT_AUTO}&limit=40&sort=price_asc`;
-    const mlRes = await fetch(mlUrl);
+    // ── CHAMADA REAL AO ML ──────────────────────────────────────
+    const apiUrl = `${ML_SEARCH}?q=${encodeURIComponent(mlQuery)}&limit=40&sort=price_asc`;
+    let data = await fetchWithProxy(apiUrl);
+    let items = data.results || [];
 
-    if(!mlRes.ok) throw new Error(`Mercado Livre retornou erro ${mlRes.status}`);
-    const mlData = await mlRes.json();
-    const items  = mlData.results || [];
-
-    document.getElementById('sc-api').classList.remove('act');
-
-    if(items.length === 0){
-      // Try without category filter
-      const mlUrl2 = `${ML_API}?q=${encodeURIComponent(mlQuery)}&limit=30&sort=price_asc`;
-      const mlRes2 = await fetch(mlUrl2);
-      const mlData2 = await mlRes2.json();
-      const items2 = mlData2.results || [];
-      if(items2.length === 0){
-        throw new Error(`Nenhum resultado encontrado para "${mlQuery}". Tente outros termos.`);
-      }
-      rawItems = items2;
-    } else {
-      rawItems = items;
+    // Se não achou com categoria "Carros", tenta sem filtro
+    if(items.length === 0) {
+      const apiUrl2 = `${ML_SEARCH}?q=${encodeURIComponent(mlQuery)}&limit=30`;
+      data = await fetchWithProxy(apiUrl2);
+      items = data.results || [];
     }
 
-    // Step 2: AI analysis
-    document.getElementById('sc-ai').classList.add('act');
-    const aiText = await analyzeWithAI(rawItems, mlQuery, extQuery);
-    document.getElementById('sc-ai').classList.remove('act');
+    if(items.length === 0) {
+      throw new Error(`Nenhum resultado para "${mlQuery}". Tente outros termos.`);
+    }
 
-    // Step 3: Build external links
-    document.getElementById('sc-links').classList.add('act');
-    buildExtLinks(extQuery);
-    document.getElementById('sc-links').classList.remove('act');
-
+    allItems = items;
     setLoading(false);
-    renderStats(rawItems);
-    renderAI(aiText);
+    renderStats(items);
+    buildExtLinks(extQuery);
     document.getElementById('extPanel').style.display = 'block';
     document.getElementById('flt').style.display = 'flex';
-    allItems = rawItems;
-    renderCards(allItems);
-    startAR(mlQuery);
+    renderCards(items);
+    startAR();
 
-  } catch(err){
+  } catch(err) {
     setLoading(false);
     showErr('❌ ' + err.message);
     setEmpty(true);
@@ -508,121 +394,70 @@ async function buscar(){
   }
 }
 
-// ─── AI ANALYSIS ─────────────────────────────────────────────────────────
-async function analyzeWithAI(items, query, extQuery){
-  const summary = items.slice(0,15).map(i=>({
-    nome: i.title,
-    preco: i.price,
-    condicao: i.condition,
-    vendedor: i.seller?.nickname||'',
-    frete: i.shipping?.free_shipping,
-    link: i.permalink,
-  }));
+// ── RENDER ────────────────────────────────────────────────────────────
+function renderStats(items) {
+  const prices = items.map(i => i.price).filter(Boolean).sort((a,b) => a-b);
+  const fmt    = v => 'R$' + Number(v).toLocaleString('pt-BR', {minimumFractionDigits:2});
+  const avg    = prices.reduce((a,b)=>a+b,0) / prices.length;
 
-  const prompt = `Você é especialista em peças automotivas para carros antigos brasileiros. Analise estes resultados REAIS do Mercado Livre para a busca "${query}" (${vehData.model} ${vehData.year}):
-
-${JSON.stringify(summary, null, 1)}
-
-Escreva em 3-4 frases em português:
-1. Avaliação do preço médio encontrado e se está dentro do esperado para este veículo
-2. Quais produtos parecem ser as melhores ofertas
-3. Dicas de atenção ao comprar (condição novo/usado, verificar compatibilidade)
-4. Se há algum alerta importante sobre os resultados
-
-Seja direto e útil. Não mencione que está analisando dados, apenas dê a análise.`;
-
-  try {
-    const res = await fetch('https://api.anthropic.com/v1/messages',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        model:'claude-sonnet-4-20250514',
-        max_tokens:500,
-        messages:[{role:'user',content:prompt}]
-      })
-    });
-    const d = await res.json();
-    return d.content?.[0]?.text || 'Análise indisponível.';
-  } catch(e){
-    return 'Não foi possível gerar análise IA neste momento.';
-  }
+  document.getElementById('stats').style.display = 'flex';
+  document.getElementById('sTotal').textContent  = items.length;
+  document.getElementById('sMin').textContent    = fmt(prices[0]);
+  document.getElementById('sMax').textContent    = fmt(prices[prices.length-1]);
+  document.getElementById('sMed').textContent    = fmt(Math.round(avg));
+  document.getElementById('sTime').textContent   = new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 }
 
-// ─── BUILD EXT LINKS ─────────────────────────────────────────────────────
-function buildExtLinks(query){
-  document.getElementById('extGrid').innerHTML = STORES.map(s=>`
-    <a href="${s.url(query)}" target="_blank" class="ext-btn">
-      <span class="c-stobadge ${s.cls}" style="margin-bottom:4px;display:inline-block">${s.name}</span>
-      <small>Buscar → ${query.substring(0,20)}...</small>
-    </a>
-  `).join('');
+function buildExtLinks(q) {
+  document.getElementById('extGrid').innerHTML = EXT_STORES.map(s => `
+    <a href="${s.url(q)}" target="_blank" rel="noopener" class="ext-btn">
+      <span class="sp ${s.cls}">${s.name}</span>
+      <small>🔗 Buscar: ${q.substring(0,22)}${q.length>22?'…':''}</small>
+    </a>`).join('');
 }
 
-// ─── RENDER ──────────────────────────────────────────────────────────────
-function renderStats(items){
-  if(!items.length) return;
-  const prices = items.map(i=>i.price).filter(Boolean).sort((a,b)=>a-b);
-  const min = prices[0];
-  const max = prices[prices.length-1];
-  const avg = prices.reduce((a,b)=>a+b,0)/prices.length;
-  const fmt = v=>'R$'+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2});
-
-  document.getElementById('stats').style.display='flex';
-  document.getElementById('sTotal').textContent = items.length;
-  document.getElementById('sMin').textContent   = fmt(min);
-  document.getElementById('sMax').textContent   = fmt(max);
-  document.getElementById('sMed').textContent   = fmt(Math.round(avg));
-  document.getElementById('sTime').textContent  = new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-}
-
-function renderAI(text){
-  document.getElementById('aiBox').style.display='block';
-  document.getElementById('aiText').textContent = text;
-}
-
-function renderCards(items){
-  document.getElementById('fltCt').textContent = items.length + ' resultado(s) reais do Mercado Livre';
-  document.getElementById('grid').innerHTML = items.map((item,i)=>{
-    const price    = item.price;
-    const origPrice= item.original_price;
-    const discount = origPrice && origPrice > price
-      ? Math.round((1-price/origPrice)*100) : 0;
-    const thumb    = item.thumbnail?.replace('I.jpg','O.jpg') || '';
-    const cond     = item.condition === 'new' ? 'Novo' : 'Usado';
+function renderCards(items) {
+  document.getElementById('fltCt').textContent = `${items.length} resultados reais — Mercado Livre`;
+  document.getElementById('grid').innerHTML = items.map((item, i) => {
+    const price    = item.price || 0;
+    const origP    = item.original_price;
+    const discount = origP && origP > price ? Math.round((1 - price/origP)*100) : 0;
+    const isNew    = item.condition === 'new';
+    const thumb    = (item.thumbnail||'').replace('I.jpg','O.jpg');
     const freeShip = item.shipping?.free_shipping;
-    const storeId  = 'ml';
     const fav      = favs.has(item.id) ? 'on' : '';
+    const sold     = item.sold_quantity;
+    const rating   = item.seller?.seller_reputation?.level_id;
 
     return `<div class="card" style="animation-delay:${i*.04}s">
-      <div class="c-real">ML REAL</div>
+      ${discount>=20 ? `<div class="c-disc">-${discount}%</div>` : `<div class="c-real">ML REAL</div>`}
       <div class="c-img">
         ${thumb
-          ? `<img src="${thumb}" alt="${escHtml(item.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
-          : ''
-        }
-        <div class="no-img" ${thumb?'style="display:none"':''}>🔧</div>
+          ? `<img src="${thumb}" alt="${esc(item.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">`
+          : ''}
+        <div class="c-noimg" ${thumb?'style="display:none"':''}>🔧</div>
       </div>
       <div class="c-body">
         <div class="c-store-row">
           <span class="c-stobadge b-ml">Mercado Livre</span>
-          <span class="c-realtag">✅ dado real</span>
+          <span class="c-realtag">✅ real</span>
         </div>
-        <div class="c-name">${escHtml(item.title.substring(0,70))}${item.title.length>70?'...':''}</div>
+        <div class="c-name">${esc(item.title.length>65?item.title.substring(0,65)+'…':item.title)}</div>
         <div class="c-compat">
           <span class="ctag">${vehKey}</span>
-          ${item.seller?.nickname?`<span style="color:var(--muted)">· ${escHtml(item.seller.nickname)}</span>`:''}
+          ${item.seller?.nickname ? `<span style="color:var(--muted)">· ${esc(item.seller.nickname)}</span>` : ''}
         </div>
         <div class="c-price">
           <div class="c-cur">R$&nbsp;${Number(price).toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
-          ${origPrice && origPrice>price?`<div class="c-ori">R$&nbsp;${Number(origPrice).toLocaleString('pt-BR',{minimumFractionDigits:2})}</div><div class="c-pct">-${discount}%</div>`:''}
+          ${origP&&origP>price?`<div class="c-ori">R$&nbsp;${Number(origP).toLocaleString('pt-BR',{minimumFractionDigits:2})}</div><div class="c-pct">-${discount}%</div>`:''}
         </div>
         <div class="c-meta">
-          <span style="background:${cond==='Novo'?'rgba(0,230,118,.1)':'rgba(255,140,0,.1)'};color:${cond==='Novo'?'var(--grn)':'var(--acc2)'};border:1px solid ${cond==='Novo'?'rgba(0,230,118,.2)':'rgba(255,140,0,.2)'};padding:1px 7px;border-radius:2px;font-weight:700">${cond}</span>
-          ${item.sold_quantity?`<span>${item.sold_quantity} vendidos</span>`:'<span>No Mercado Livre</span>'}
+          <span class="c-cond ${isNew?'novo':'usado'}">${isNew?'Novo':'Usado'}</span>
+          ${sold ? `<span>${sold} vendidos</span>` : rating ? `<span>Rep: ${rating}</span>` : ''}
         </div>
-        ${freeShip?'<div class="c-frete">✓ Frete Grátis</div>':''}
+        ${freeShip ? '<div class="c-frete">✓ Frete Grátis</div>' : ''}
         <div class="c-acts">
-          <a href="${item.permalink}" target="_blank" class="btn-ver">VER NO ML →</a>
+          <a href="${item.permalink}" target="_blank" rel="noopener" class="btn-ver">VER NO ML →</a>
           <button class="btn-fav ${fav}" onclick="togFav('${item.id}',this)">♥</button>
         </div>
       </div>
@@ -630,68 +465,58 @@ function renderCards(items){
   }).join('');
 }
 
-function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-function togFav(id, btn){
-  favs.has(id)?favs.delete(id):favs.add(id);
-  btn.classList.toggle('on');
-}
+function togFav(id, btn){ favs.has(id)?favs.delete(id):favs.add(id); btn.classList.toggle('on'); }
 
-function sortRes(){
+function sortRes() {
   const s = document.getElementById('sortSel').value;
-  let a = [...allItems];
+  const a = [...allItems];
   if(s==='preco_asc')  a.sort((x,y)=>x.price-y.price);
   if(s==='preco_desc') a.sort((x,y)=>y.price-x.price);
-  // relevancia = original order
   renderCards(a);
 }
 
-function filterRes(){
+function filterRes() {
   const c = document.getElementById('condSel').value;
-  if(c==='todos') renderCards(allItems);
-  else renderCards(allItems.filter(i=>i.condition===c));
+  renderCards(c==='todos' ? allItems : allItems.filter(i=>i.condition===c));
 }
 
-// ─── AUTO REFRESH ─────────────────────────────────────────────────────────
-function startAR(q){
+// ── AUTO REFRESH ──────────────────────────────────────────────────────
+function startAR() {
   clearInterval(arInt);
-  arSec = 60; // 60s for real API (respectful rate limiting)
-  document.getElementById('arToast').style.display='flex';
+  arSec = 60;
+  document.getElementById('arToast').style.display = 'flex';
   updAR();
-  arInt = setInterval(()=>{
+  arInt = setInterval(() => {
     arSec--;
     updAR();
-    if(arSec<=0){ arSec=60; buscar(); }
-  },1000);
+    if(arSec <= 0) { arSec = 60; buscar(); }
+  }, 1000);
 }
 
-function updAR(){
-  document.getElementById('arTxt').textContent = arSec>0?`${arSec}s`:'🔄';
-  const dashoffset = 76*(1-arSec/60);
-  document.getElementById('arCircle').style.strokeDashoffset = dashoffset;
+function updAR() {
+  document.getElementById('arTxt').textContent = arSec > 0 ? `${arSec}s` : '🔄';
+  document.getElementById('arCircle').style.strokeDashoffset = 76*(1-arSec/60);
 }
 
-// ─── UI HELPERS ───────────────────────────────────────────────────────────
-function setLoading(on){
-  document.getElementById('loading').classList.toggle('show',on);
-  document.getElementById('srchBtn').disabled=on;
-  document.getElementById('srchBtn').textContent=on?'⏳ BUSCANDO...':'🔍 BUSCAR AGORA';
-  if(on){
-    ['sc-api','sc-ai','sc-links'].forEach(id=>document.getElementById(id).classList.remove('act'));
-  }
+// ── UI HELPERS ────────────────────────────────────────────────────────
+function setLoading(on) {
+  document.getElementById('loading').classList.toggle('show', on);
+  document.getElementById('srchBtn').disabled = on;
+  document.getElementById('srchBtn').textContent = on ? '⏳ BUSCANDO...' : '🔍 BUSCAR AGORA';
 }
-function setEmpty(on){ document.getElementById('empty').classList.toggle('show',on); }
-function hideErr(){ document.getElementById('errbox').style.display='none'; }
-function showErr(msg){ const e=document.getElementById('errbox'); e.style.display='block'; e.textContent=msg; }
-function clearResults(){
-  document.getElementById('grid').innerHTML='';
-  document.getElementById('stats').style.display='none';
-  document.getElementById('aiBox').style.display='none';
-  document.getElementById('extPanel').style.display='none';
-  document.getElementById('flt').style.display='none';
+function setEmpty(on)  { document.getElementById('empty').classList.toggle('show', on); }
+function hideErr()     { document.getElementById('errbox').style.display = 'none'; }
+function showErr(msg)  { const e = document.getElementById('errbox'); e.style.display='block'; e.textContent=msg; }
+function clearResults() {
+  document.getElementById('grid').innerHTML = '';
+  document.getElementById('stats').style.display = 'none';
+  document.getElementById('extPanel').style.display = 'none';
+  document.getElementById('flt').style.display = 'none';
 }
 
-document.getElementById('srchIn').addEventListener('keypress',e=>{ if(e.key==='Enter') buscar(); });
+document.getElementById('srchIn').addEventListener('keypress', e => { if(e.key==='Enter') buscar(); });
 </script>
 </body>
 </html>
